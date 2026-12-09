@@ -1,19 +1,24 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { sektorBul, type IkonAdi, type Sektor } from '@/data/sektorler';
+import { gorselSeti, type GorselSeti } from '@/data/gorseller';
+import { blogYazilari, type Yazi } from '@/data/blog';
 
 export interface FirmaHam {
   slug: string; ad: string; sektor: string; semt: string; sehir?: string; adres?: string;
   telefon?: string; whatsapp?: string; saatler?: string | string[]; puan?: number; yorumSayisi?: number;
   hizmetler?: (string | { ad: string; aciklama?: string })[]; hakkinda?: string; renk?: string;
-  instagram?: string; mapsUrl?: string; kurulus?: string; etiket?: string;
+  instagram?: string; mapsUrl?: string; kurulus?: string; etiket?: string; logo?: string;
 }
 
 export interface Firma extends FirmaHam {
   sehir: string; adres: string; saatListe: string[]; sektorAnahtar: string; s: Sektor;
-  hizmetListe: { ad: string; ikon: IkonAdi; aciklama: string }[];
+  hizmetListe: { ad: string; slug: string; ikon: IkonAdi; aciklama: string; gorsel: string }[];
+  g: GorselSeti; yazilar: Yazi[];
   telLink?: string; waLink?: string; harita: string; haritaEmbed: string;
 }
+
+export const slugla = (t: string) => t.toLocaleLowerCase('tr-TR').replace(/ı/g,'i').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ş/g,'s').replace(/ö/g,'o').replace(/ç/g,'c').normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 
 const KLASOR = path.join(process.cwd(), 'src', 'data', 'firmalar');
 
@@ -41,18 +46,22 @@ export function firmaGetir(slug: string): Firma | null {
   const adres = h.adres || `${h.semt}, ${sehir}`;
   const saatListe = Array.isArray(h.saatler) ? h.saatler : h.saatler ? [h.saatler] : [];
   const tablo = new Map(sektor.hizmetler.map(x => [x.ad.toLocaleLowerCase('tr-TR'), x]));
-  const hizmetListe = h.hizmetler?.length
+  const hizmetHam = h.hizmetler?.length
     ? h.hizmetler.slice(0, 6).map((x, i) => {
         const ad = typeof x === 'string' ? x : x.ad;
         const esl = tablo.get(ad.toLocaleLowerCase('tr-TR'));
         const yedek = sektor.hizmetler[i % sektor.hizmetler.length];
-        return { ad, ikon: (esl || yedek).ikon, aciklama: (typeof x !== 'string' && x.aciklama) || esl?.aciklama || '' };
+        return { ad, ikon: (esl || yedek).ikon, aciklama: (typeof x !== 'string' && x.aciklama) || esl?.aciklama || yedek.aciklama };
       })
     : sektor.hizmetler;
+  const g = gorselSeti(anahtar);
+  const hizmetListe = hizmetHam.map((h, i) => ({ ...h, slug: slugla(h.ad), gorsel: g.galeri[i % g.galeri.length] }));
+  const yer = (t: string) => t.replace(/\{ad\}/g, h.ad).replace(/\{semt\}/g, h.semt);
+  const yazilar = blogYazilari(anahtar).map(y => ({ ...y, baslik: yer(y.baslik), ozet: yer(y.ozet), bolumler: y.bolumler.map(b => ({ h: yer(b.h), p: b.p.map(yer) })) }));
   const tel = rakam(h.telefon), wa = rakam(h.whatsapp || h.telefon);
   const q = encodeURIComponent(`${h.ad} ${adres}`);
   return {
-    ...h, sehir, adres, saatListe, sektorAnahtar: anahtar, s, hizmetListe,
+    ...h, sehir, adres, saatListe, sektorAnahtar: anahtar, s, hizmetListe, g, yazilar,
     telLink: tel ? `tel:+${tel}` : undefined,
     waLink: wa ? `https://wa.me/${wa}?text=${encodeURIComponent(`Merhaba ${h.ad}, web sitenizden ulaşıyorum. Bilgi almak istiyorum.`)}` : undefined,
     harita: h.mapsUrl || `https://www.google.com/maps/search/?api=1&query=${q}`,
