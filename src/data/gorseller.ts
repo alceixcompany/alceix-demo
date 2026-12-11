@@ -30,7 +30,7 @@ const SET: Record<string, GorselSeti> = {
   },
   'oto-servis': {
     hero: 'photo-1771340012319-0b4fca008b54', about: 'photo-1619642751034-765dfdf7c58e',
-    galeri: ['photo-1723099971299-3789db53604c', 'photo-1637640125496-31852f042a60', 'photo-1631720040176-0d789a643a78', 'photo-1711386689622-1cda23e10217', 'photo-1728474751252-9c085659f6ab', 'photo-1676018366904-c083ed678e60'],
+    galeri: ['photo-1723099971299-3789db53604c', 'photo-1637640125496-31852f042a60', 'photo-1711386689622-1cda23e10217', 'photo-1728474751252-9c085659f6ab', 'photo-1676018366904-c083ed678e60'],
     maddeler: ['Aracınızın detaylı ön kontrolü', 'Onayınız olmadan hiçbir işlem yapılmaz', 'Kaliteli, uygun parça seçenekleri', 'İş bitiminde yapılanların açık bilgisi'],
   },
   galeri: {
