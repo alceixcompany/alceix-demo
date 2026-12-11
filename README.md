@@ -30,7 +30,17 @@ Next.js 16 + React 19 + react-icons; tasarım Light Barbershop temasından (lx) 
 - Zorunlu: `slug` (dosya adıyla aynı), `ad`, `sektor`, `semt`.
 - `sektor`: berber, kuafor, guzellik, restoran, kafe, oto-servis, galeri, dis, klinik, veteriner, emlak, hukuk, spor, egitim, genel.
 - `puan`/`yorumSayisi` yalnız Google'da gerçekten görüldüyse. Uydurma yorum, referans, ödül, müşteri sayısı eklenmez (kontrol betiği bilinmeyen alanları reddeder).
-- İsteğe bağlı: `renk` (#rrggbb, sektör vurgu rengini ezer), `hakkinda`, `etiket` (genel sektörde kategori adı), `kurulus`.
+- İsteğe bağlı: `renk` (#rrggbb, sektör vurgu rengini ezer), `hakkinda`, `etiket` (genel sektörde kategori adı), `kurulus`, `tema` (varyant adı, aşağıda).
+
+## Temalar (her demo farklı görünür)
+Sektör ana sayfa yerleşimini belirler (`src/lib/tema.ts`, `src/components/Temalar.tsx`, `src/app/temalar.css`):
+- **noir** — berber, hukuk, emlak: koyu, dev tipografi, kayan hizmet bandı, menü listesi. Varyantlar: altin, bakir, zumrut, gumus
+- **garage** — oto servis, galeri, spor: endüstriyel, ikaz şeridi, Google puanı şeridi, 4 adım. Varyantlar: sari, kirmizi, mavi, turuncu
+- **atelier** — kuaför, güzellik, diş, klinik, veteriner: kemerli fotoğraflar, dönen yazı, kolaj. Varyantlar: pudra, adacayi, lila, seftali
+- **bistro** — kafe, restoran, eğitim, genel: polaroid fotoğraflar, saat kartı, menü panosu. Varyantlar: terracotta, orman, gece, bordo
+
+Aynı sektördeki firmalar alfabetik sıraya göre otomatik olarak farklı varyant (renk, yazı tipi, kapak düzeni, kapak fotoğrafı) alır.
+Elle seçmek için JSON'a `"tema": "kirmizi"` gibi varyant adı yazılır.
 
 ## Kurallar
 - Her sayfanın üstünde "ALCEIX tarafından hazırlanmış demo" bandı var; tüm site `noindex` (Google'a girmez).

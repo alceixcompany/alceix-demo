@@ -3,18 +3,19 @@ import path from 'node:path';
 import { sektorBul, type IkonAdi, type Sektor } from '@/data/sektorler';
 import { gorselSeti, type GorselSeti } from '@/data/gorseller';
 import { blogYazilari, type Yazi } from '@/data/blog';
+import { temaBul, type Tema } from '@/lib/tema';
 
 export interface FirmaHam {
   slug: string; ad: string; sektor: string; semt: string; sehir?: string; adres?: string;
   telefon?: string; whatsapp?: string; saatler?: string | string[]; puan?: number; yorumSayisi?: number;
   hizmetler?: (string | { ad: string; aciklama?: string })[]; hakkinda?: string; renk?: string;
-  instagram?: string; mapsUrl?: string; kurulus?: string; etiket?: string; logo?: string;
+  instagram?: string; mapsUrl?: string; kurulus?: string; etiket?: string; logo?: string; tema?: string;
 }
 
-export interface Firma extends FirmaHam {
+export interface Firma extends Omit<FirmaHam, 'tema'> {
   sehir: string; adres: string; saatListe: string[]; sektorAnahtar: string; s: Sektor;
   hizmetListe: { ad: string; slug: string; ikon: IkonAdi; aciklama: string; gorsel: string }[];
-  g: GorselSeti; yazilar: Yazi[];
+  g: GorselSeti; yazilar: Yazi[]; tema: Tema;
   telLink?: string; waLink?: string; harita: string; haritaEmbed: string;
 }
 
@@ -35,13 +36,26 @@ export function tumSluglar(): string[] {
   return fs.readdirSync(KLASOR).filter(f => f.endsWith('.json')).map(f => f.replace(/\.json$/, ''));
 }
 
+let sektorHaritasi: Record<string, string[]> | null = null;
+function ayniSektor(sektor: string): string[] {
+  if (!sektorHaritasi) {
+    sektorHaritasi = {};
+    for (const sl of tumSluglar()) {
+      try { const j = JSON.parse(fs.readFileSync(path.join(KLASOR, sl + '.json'), 'utf8')) as FirmaHam; (sektorHaritasi[j.sektor] ||= []).push(sl); } catch { /* kontrol.mjs yakalar */ }
+    }
+  }
+  return sektorHaritasi[sektor] || [];
+}
+
 export function firmaGetir(slug: string): Firma | null {
   if (!/^[a-z0-9-]+$/.test(slug)) return null;
   const p = path.join(KLASOR, slug + '.json');
   if (!fs.existsSync(p)) return null;
   const h = JSON.parse(fs.readFileSync(p, 'utf8')) as FirmaHam;
   const { anahtar, sektor } = sektorBul(h.sektor);
-  const s: Sektor = h.renk ? { ...sektor, palet: { ...sektor.palet, accent: h.renk } } : sektor;
+  const tema = temaBul(anahtar, h.slug, ayniSektor(h.sektor), h.tema);
+  const temali: Sektor = { ...sektor, font: tema.v.font, palet: tema.v.palet };
+  const s: Sektor = h.renk ? { ...temali, palet: { ...temali.palet, accent: h.renk } } : temali;
   const sehir = h.sehir || 'İstanbul';
   const adres = h.adres || `${h.semt}, ${sehir}`;
   const saatListe = Array.isArray(h.saatler) ? h.saatler : h.saatler ? [h.saatler] : [];
@@ -54,14 +68,21 @@ export function firmaGetir(slug: string): Firma | null {
         return { ad, ikon: (esl || yedek).ikon, aciklama: (typeof x !== 'string' && x.aciklama) || esl?.aciklama || yedek.aciklama };
       })
     : sektor.hizmetler;
-  const g = gorselSeti(anahtar);
+  const g0 = gorselSeti(anahtar);
+  // Aynı sektördeki firmalar farklı kapak/hakkımızda fotoğrafı ve galeri sırası alır.
+  const n = g0.galeri.length, k = tema.no * 2;
+  const g: GorselSeti = tema.no === 0 ? g0 : {
+    ...g0,
+    hero: g0.galeri[(k) % n], about: g0.galeri[(k + 1) % n],
+    galeri: [g0.hero, g0.about, ...g0.galeri].filter((x, i, a) => a.indexOf(x) === i && x !== g0.galeri[k % n] && x !== g0.galeri[(k + 1) % n]),
+  };
   const hizmetListe = hizmetHam.map((h, i) => ({ ...h, slug: slugla(h.ad), gorsel: g.galeri[i % g.galeri.length] }));
   const yer = (t: string) => t.replace(/\{ad\}/g, h.ad).replace(/\{semt\}/g, h.semt);
   const yazilar = blogYazilari(anahtar).map(y => ({ ...y, baslik: yer(y.baslik), ozet: yer(y.ozet), bolumler: y.bolumler.map(b => ({ h: yer(b.h), p: b.p.map(yer) })) }));
   const tel = rakam(h.telefon), wa = rakam(h.whatsapp || h.telefon);
   const q = encodeURIComponent(`${h.ad} ${adres}`);
   return {
-    ...h, sehir, adres, saatListe, sektorAnahtar: anahtar, s, hizmetListe, g, yazilar,
+    ...h, sehir, adres, saatListe, sektorAnahtar: anahtar, s, hizmetListe, g, yazilar, tema,
     telLink: tel ? `tel:+${tel}` : undefined,
     waLink: wa ? `https://wa.me/${wa}?text=${encodeURIComponent(`Merhaba ${h.ad}, web sitenizden ulaşıyorum. Bilgi almak istiyorum.`)}` : undefined,
     harita: h.mapsUrl || `https://www.google.com/maps/search/?api=1&query=${q}`,

@@ -43,9 +43,10 @@ export function Shell({ f, aktif, children }: { f: Firma; aktif: string; childre
   const stil = {
     '--lx-bg': p.bg, '--lx-surface': p.surface, '--lx-warm': p.warm, '--lx-ink': p.ink, '--lx-muted': p.muted,
     '--lx-line': p.line, '--lx-accent': p.accent, '--lx-accent-light': p.accentLight, '--font-display': FONT_VAR[f.s.font],
+    '--lx-deep': f.tema.v.deep, '--lx-on-deep': f.tema.v.onDeep,
   } as CSSProperties;
   const ig = f.instagram?.replace(/^@/, '');
-  return <div className="lx-home" style={stil}>
+  return <div className="lx-home" data-tema={f.tema.ad} data-varyant={f.tema.v.ad} style={stil}>
     <div className="lx-demo">Bu site <b>{f.ad}</b> için <a href="https://alceix.com" target="_blank" rel="noopener noreferrer"><b>ALCEIX</b></a> tarafından hazırlanmış bir <b>demo</b>dur · Henüz yayında değildir</div>
     <div className="lx-top"><div className="lx-wrap lx-top-in">
       <span><LuMapPin aria-hidden="true" /> {f.semt}, {f.sehir}</span>
@@ -146,7 +147,7 @@ export function Ziyaret({ f, index = '06' }: { f: Firma; index?: string }) {
 }
 
 export function Final({ f, index = '08' }: { f: Firma; index?: string }) {
-  return <section className="lx-final" style={{ backgroundImage: `linear-gradient(0deg,color-mix(in srgb,var(--lx-ink) 88%,transparent),color-mix(in srgb,var(--lx-ink) 88%,transparent)),url(${img(f.g.hero, 1800)})` }}><div className="lx-wrap">
+  return <section className="lx-final" style={{ backgroundImage: `linear-gradient(0deg,color-mix(in srgb,var(--lx-deep) 86%,transparent),color-mix(in srgb,var(--lx-deep) 86%,transparent)),url(${img(f.g.hero, 1800)})` }}><div className="lx-wrap">
     <Label index={index} light>{f.ad}</Label>
     <h2>{f.s.final[0]} <em>{f.s.final[1]}</em></h2>
     <p>{f.semt}, {f.sehir}. Hemen arayın ya da WhatsApp’tan yazın, gerisini birlikte planlayalım.</p>

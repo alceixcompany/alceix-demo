@@ -8,6 +8,7 @@ import '@fontsource/oswald/latin-ext-600.css'; import '@fontsource/oswald/latin-
 import '@fontsource/fraunces/latin-ext-700.css'; import '@fontsource/fraunces/latin-700.css'; import '@fontsource/fraunces/latin-ext-700-italic.css'; import '@fontsource/fraunces/latin-700-italic.css';
 import '@fontsource/dm-serif-display/latin-ext-400.css'; import '@fontsource/dm-serif-display/latin-400.css'; import '@fontsource/dm-serif-display/latin-ext-400-italic.css'; import '@fontsource/dm-serif-display/latin-400-italic.css';
 import './demo.css';
+import './temalar.css';
 
 export const metadata: Metadata = {
   title: 'ALCEIX Demo',
