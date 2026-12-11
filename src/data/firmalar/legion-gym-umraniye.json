@@ -1,0 +1,19 @@
+{
+  "slug": "legion-gym-umraniye",
+  "ad": "Legion Gym",
+  "sektor": "spor",
+  "semt": "Ümraniye",
+  "sehir": "İstanbul",
+  "adres": "Tantavi, Bosna Blv. No:48, 34764 Ümraniye/İstanbul",
+  "telefon": "0531 504 49 53",
+  "whatsapp": "0531 504 49 53",
+  "saatler": [
+    "Pzt–Cuma 08:00–23:00",
+    "Cumartesi 09:00–21:00",
+    "Pazar 10:00–19:00"
+  ],
+  "puan": 4.9,
+  "yorumSayisi": 388,
+  "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Legion+Gym+Tantavi%2C+Bosna+Blv.+No%3A48%2C+34764+%C3%9Cmraniye%2F%C4%B0stanbul",
+  "olusturma": "2026-12-12"
+}

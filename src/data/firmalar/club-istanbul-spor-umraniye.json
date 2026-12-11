@@ -1,0 +1,19 @@
+{
+  "slug": "club-istanbul-spor-umraniye",
+  "ad": "Club İstanbul Spor",
+  "sektor": "spor",
+  "semt": "Ümraniye",
+  "sehir": "İstanbul",
+  "adres": "Namık Kemal, Cengiz Topel Cd. 81 A, 34762 Ümraniye/İstanbul",
+  "telefon": "0532 351 77 37",
+  "whatsapp": "0532 351 77 37",
+  "saatler": [
+    "Pzt–Cuma 10:00–23:30",
+    "Cumartesi 10:00–20:00",
+    "Pazar kapalı"
+  ],
+  "puan": 4.9,
+  "yorumSayisi": 178,
+  "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Club+%C4%B0stanbul+Spor+Nam%C4%B1k+Kemal%2C+Cengiz+Topel+Cd.+81+A%2C+34762+%C3%9Cmraniye%2F%C4%B0stanbul",
+  "olusturma": "2026-12-12"
+}

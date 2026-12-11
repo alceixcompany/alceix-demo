@@ -1,0 +1,17 @@
+{
+  "slug": "halat-cafe-umraniye",
+  "ad": "Halat Cafe",
+  "sektor": "kafe",
+  "semt": "Ümraniye",
+  "sehir": "İstanbul",
+  "adres": "Atatürk, Ufuk Sk., 34764 Ümraniye/İstanbul",
+  "telefon": "0553 869 83 40",
+  "whatsapp": "0553 869 83 40",
+  "saatler": [
+    "Her gün 10:30–01:00"
+  ],
+  "puan": 4.7,
+  "yorumSayisi": 250,
+  "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Halat+Cafe+Atat%C3%BCrk%2C+Ufuk+Sk.%2C+34764+%C3%9Cmraniye%2F%C4%B0stanbul",
+  "olusturma": "2026-12-12"
+}
