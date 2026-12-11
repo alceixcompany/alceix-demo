@@ -48,13 +48,38 @@ const SET: Record<string, GorselSeti> = {
     galeri: ['photo-1638202993928-7267aad84c31', 'photo-1758691462651-611d730c5272', 'photo-1758691462814-485c3672e447', 'photo-1758691461935-202e2ef6b69f', 'photo-1758691462863-9e1b8a863140'],
     maddeler: ['Deneyimli hekimlerle muayene', 'Hijyenik ve modern ortam', 'Kolay randevu ve kısa bekleme', 'Düzenli takip ve bilgilendirme'],
   },
+  spor: {
+    hero: 'photo-1689877020200-403d8542d95d', about: 'photo-1648542036561-e1d66a5ae2b1',
+    galeri: ['photo-1593079831268-3381b0db4a77', 'photo-1671970922029-0430d2ae122c', 'photo-1597076537061-a6b58163aa45', 'photo-1517836357463-d25dfeac3438', 'photo-1583454110551-21f2fa2afe61', 'photo-1758875569256-f37c438cac65', 'photo-1599058917212-d750089bc07e', 'photo-1757924284732-4189190321cf'],
+    maddeler: ['Kişiye özel antrenman planı', 'Hijyenik, düzenli temizlenen ekipman', 'Antrenör desteğiyle doğru teknik', 'İlerlemeyi düzenli ölçme ve takip'],
+  },
+  emlak: {
+    hero: 'photo-1748063578185-3d68121b11ff', about: 'photo-1758691736979-ff263c04b3d1',
+    galeri: ['photo-1564078516393-cf04bd966897', 'photo-1618221195710-dd6b41faaea6', 'photo-1580587771525-78b9dba3b914', 'photo-1758448511322-8bfc73daf606', 'photo-1706808849780-7a04fbac83ef', 'photo-1600210491892-03d54c0aaf87', 'photo-1598928506311-c55ded91a20c', 'photo-1560518883-ce09059eeffa'],
+    maddeler: ['Bölgeyi iyi bilen danışmanlık', 'Şeffaf fiyat ve net bilgi', 'Tapu ve evrak süreçlerinde destek', 'Satış ve kiralama sonrası iletişim'],
+  },
+  hukuk: {
+    hero: 'photo-1505664063603-28e48ca204eb', about: 'photo-1758518729912-bf3a84c400e0',
+    galeri: ['photo-1589829545856-d10d557cf95f', 'photo-1450101499163-c8848c66ca85', 'photo-1765969934461-2f945e5aacb8', 'photo-1497366754035-f200968a6e72', 'photo-1593115057322-e94b77572f20', 'photo-1423592707957-3b212afa6733', 'photo-1562564055-71e051d33c19', 'photo-1758519288495-5f79a4bbab83'],
+    maddeler: ['İlk görüşmede durumunuzu dinliyoruz', 'Süreç hakkında anlaşılır bilgilendirme', 'Gizlilik ve özen', 'Düzenli dosya takibi ve iletişim'],
+  },
+  egitim: {
+    hero: 'photo-1635424239131-32dc44986b56', about: 'photo-1434030216411-0b793f4b4173',
+    galeri: ['photo-1580582932707-520aed937b7b', 'photo-1503676260728-1c00da094a0b', 'photo-1773332598289-ed0444ad1d6f', 'photo-1593698054469-2bb6fdf4b512', 'photo-1513258496099-48168024aec0', 'photo-1740635341299-3b8e3490f546', 'photo-1571260899304-425eee4c7efc'],
+    maddeler: ['Seviye belirleme ile kişiye özel plan', 'Deneyimli eğitmen kadrosu', 'Düzenli deneme ve ilerleme takibi', 'Veliler ve öğrencilerle açık iletişim'],
+  },
+  veteriner: {
+    hero: 'photo-1770836037793-95bdbf190f71', about: 'photo-1644675272883-0c4d582528d8',
+    galeri: ['photo-1654895716780-b4664497420d', 'photo-1632236542159-809925d85fc0', 'photo-1630438994394-3deff7a591bf', 'photo-1770836037949-c5e8db65aa86', 'photo-1513360371669-4adf3dd7dff8', 'photo-1733783489145-f3d3ee7a9ccf', 'photo-1596272875729-ed2ff7d6d9c5', 'photo-1515002246390-7bf7e8f87b54'],
+    maddeler: ['Dostunuzu dikkatle muayene ediyoruz', 'Sterilizasyon kurallarına tam uyum', 'Anlaşılır tedavi ve bakım planı', 'Tedavi sonrası kontrol ve takip'],
+  },
   genel: {
     hero: 'photo-1556741533-6e6a62bd8b49', about: 'photo-1753351052363-53ce102830eb',
     galeri: ['photo-1472851294608-062f824d29cc', 'photo-1768180316485-2c7306ab38ff', 'photo-1605542202587-5849be5054a4', 'photo-1767973821330-f24f3dbc0ef0', 'photo-1528698827591-e19ccd7bc23d'],
     maddeler: ['İhtiyacınıza özel ön görüşme', 'Şeffaf fiyat ve net bilgi', 'Zamanında ve özenli hizmet', 'Hizmet sonrası destek'],
   },
 };
-SET.veteriner = SET.klinik; SET.emlak = SET.genel; SET.hukuk = SET.genel; SET.spor = SET.genel; SET.egitim = SET.genel;
+
 
 export const gorselSeti = (sektor: string) => SET[sektor] || SET.genel;
 export const img = (id: string, w = 1200) => id.startsWith('http') ? id : `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=72`;

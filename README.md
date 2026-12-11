@@ -34,10 +34,14 @@ Next.js 16 + React 19 + react-icons; tasarım Light Barbershop temasından (lx) 
 
 ## Temalar (her demo farklı görünür)
 Sektör ana sayfa yerleşimini belirler (`src/lib/tema.ts`, `src/components/Temalar.tsx`, `src/app/temalar.css`):
-- **noir** — berber, hukuk, emlak: koyu, dev tipografi, kayan hizmet bandı, menü listesi. Varyantlar: altin, bakir, zumrut, gumus
-- **garage** — oto servis, galeri, spor: endüstriyel, ikaz şeridi, Google puanı şeridi, 4 adım. Varyantlar: sari, kirmizi, mavi, turuncu
-- **atelier** — kuaför, güzellik, diş, klinik, veteriner: kemerli fotoğraflar, dönen yazı, kolaj. Varyantlar: pudra, adacayi, lila, seftali
-- **bistro** — kafe, restoran, eğitim, genel: polaroid fotoğraflar, saat kartı, menü panosu. Varyantlar: terracotta, orman, gece, bordo
+- **noir** — berber: koyu, dev tipografi, kayan hizmet bandı, menü listesi. Varyantlar: altin, bakir, zumrut, gumus
+- **garage** — oto servis: endüstriyel, ikaz şeridi, Google puanı şeridi, 4 adım. Varyantlar: sari, kirmizi, mavi, turuncu
+- **atelier** — kuaför, güzellik: kemerli fotoğraflar, dönen yazı, kolaj. Varyantlar: pudra, adacayi, lila, seftali
+- **bistro** — kafe, restoran: polaroid fotoğraflar, saat kartı, menü panosu. Varyantlar: terracotta, orman, gece, bordo
+- **klinik** — diş, sağlık merkezi, veteriner: ferah, yüzen bilgi kartları, güven bandı, 3 adımlı süreç. Varyantlar: nane, okyanus, lavanta, mercan
+- **vitrin** — emlak, oto galeri: tam ekran lüks kapak, portföy ızgarası, yatay galeri. Varyantlar: gece, beyaz, lacivert, zeytin
+- **arena** — spor salonu: neon vurgu, eğik yazı, program kartları, antrenman saatleri kutusu. Varyantlar: neon, elektrik, ates, mor
+- **kurum** — hukuk, eğitim, genel: klasik, büyük başlık, § çalışma alanları, alıntı bandı. Varyantlar: fildisi, lacivert, orman, grafit
 
 Aynı sektördeki firmalar alfabetik sıraya göre otomatik olarak farklı varyant (renk, yazı tipi, kapak düzeni, kapak fotoğrafı) alır.
 Elle seçmek için JSON'a `"tema": "kirmizi"` gibi varyant adı yazılır.

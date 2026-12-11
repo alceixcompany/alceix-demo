@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { firmaGetir, tumSluglar } from '@/lib/firmalar';
 import { meta } from '@/lib/meta';
 import { Shell, etiketOf } from '@/components/Site';
-import { NoirAna, GarageAna, AtelierAna, BistroAna } from '@/components/Temalar';
+import { NoirAna, GarageAna, AtelierAna, BistroAna, KlinikAna, VitrinAna, ArenaAna, KurumAna } from '@/components/Temalar';
 
 export const dynamicParams = false;
 export function generateStaticParams() { return tumSluglar().map(slug => ({ slug })); }
@@ -12,6 +12,6 @@ export async function generateMetadata({ params }: P): Promise<Metadata> { const
 
 export default async function Ana({ params }: P) {
   const f = firmaGetir((await params).slug); if (!f) notFound();
-  const Sayfa = { noir: NoirAna, garage: GarageAna, atelier: AtelierAna, bistro: BistroAna }[f.tema.ad];
+  const Sayfa = { noir: NoirAna, garage: GarageAna, atelier: AtelierAna, bistro: BistroAna, klinik: KlinikAna, vitrin: VitrinAna, arena: ArenaAna, kurum: KurumAna }[f.tema.ad];
   return <Shell f={f} aktif=""><Sayfa f={f} /></Shell>;
 }

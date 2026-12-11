@@ -3,7 +3,7 @@
    Böylece aynı şablondan çıkan iki demo yan yana konunca birbirine benzemez. */
 import type { Font, Palet } from '@/data/sektorler';
 
-export type TemaAdi = 'noir' | 'garage' | 'atelier' | 'bistro';
+export type TemaAdi = 'noir' | 'garage' | 'atelier' | 'bistro' | 'klinik' | 'vitrin' | 'arena' | 'kurum';
 
 export interface Varyant {
   ad: string;
@@ -17,10 +17,14 @@ export interface Varyant {
 export interface Tema { ad: TemaAdi; v: Varyant; no: number }
 
 const SEKTOR_TEMA: Record<string, TemaAdi> = {
-  berber: 'noir', hukuk: 'noir', emlak: 'noir',
-  'oto-servis': 'garage', galeri: 'garage', spor: 'garage',
-  kuafor: 'atelier', guzellik: 'atelier', dis: 'atelier', klinik: 'atelier', veteriner: 'atelier',
-  kafe: 'bistro', restoran: 'bistro', egitim: 'bistro', genel: 'bistro',
+  berber: 'noir',
+  'oto-servis': 'garage',
+  kuafor: 'atelier', guzellik: 'atelier',
+  kafe: 'bistro', restoran: 'bistro',
+  dis: 'klinik', klinik: 'klinik', veteriner: 'klinik',
+  emlak: 'vitrin', galeri: 'vitrin',
+  spor: 'arena',
+  hukuk: 'kurum', egitim: 'kurum', genel: 'kurum',
 };
 
 const p = (bg: string, surface: string, warm: string, ink: string, muted: string, line: string, accent: string, accentLight: string): Palet =>
@@ -66,6 +70,46 @@ const VARYANTLAR: Record<TemaAdi, Varyant[]> = {
       palet: p('#f4efe3', '#faf7ef', '#e6decb', '#141a2b', '#5e6475', '#ddd5c0', '#c99a2e', '#f0cc72') },
     { ad: 'bordo', font: 'fraunces', hero: 'stack', deep: '#2a0f16', onDeep: '#fbf1ec',
       palet: p('#f6eee8', '#fbf7f3', '#eadbd0', '#2a0f16', '#765a5f', '#e2d0c4', '#9b2c3f', '#e07a8c') },
+  ],
+  klinik: [
+    { ad: 'nane', font: 'grotesk', hero: 'split', deep: '#0c2a2b', onDeep: '#effaf8',
+      palet: p('#f4faf9', '#ffffff', '#e3f1ef', '#0c2a2b', '#557071', '#d6e8e5', '#14a093', '#7fd8cd') },
+    { ad: 'okyanus', font: 'dmserif', hero: 'full', deep: '#0b1f3a', onDeep: '#eef5ff',
+      palet: p('#f3f7fc', '#ffffff', '#e1ebf7', '#0b1f3a', '#52627a', '#d3e0f0', '#2f74d0', '#8db8f0') },
+    { ad: 'lavanta', font: 'fraunces', hero: 'stack', deep: '#211a35', onDeep: '#f5f2ff',
+      palet: p('#f7f5fc', '#ffffff', '#ebe6f7', '#211a35', '#655d7c', '#e0d9f0', '#6d5bd0', '#b4a9f2') },
+    { ad: 'mercan', font: 'grotesk', hero: 'split', deep: '#2b1414', onDeep: '#fff3f0',
+      palet: p('#fcf6f4', '#ffffff', '#f6e4de', '#2b1414', '#76605c', '#efd9d2', '#e2614b', '#f6a493') },
+  ],
+  vitrin: [
+    { ad: 'gece', font: 'playfair', hero: 'full', deep: '#07080a', onDeep: '#f3efe6',
+      palet: p('#0c0d10', '#14161a', '#1c1f25', '#f3efe6', '#a29d92', '#2a2d33', '#c8a96a', '#e8d3a2') },
+    { ad: 'beyaz', font: 'cormorant', hero: 'split', deep: '#111111', onDeep: '#f7f5f1',
+      palet: p('#f7f5f1', '#ffffff', '#ebe7df', '#111111', '#5f5b55', '#dedad1', '#8c6a3c', '#c9a774') },
+    { ad: 'lacivert', font: 'dmserif', hero: 'stack', deep: '#0a1426', onDeep: '#f1f4fa',
+      palet: p('#f2f4f8', '#ffffff', '#e2e7f0', '#0a1426', '#56617a', '#d5dce8', '#b08d4c', '#dcc08a') },
+    { ad: 'zeytin', font: 'playfair', hero: 'full', deep: '#151810', onDeep: '#f4f3ec',
+      palet: p('#f4f3ec', '#fbfaf5', '#e6e4d7', '#151810', '#5f6256', '#d9d7c7', '#6e7c3f', '#b8c48a') },
+  ],
+  arena: [
+    { ad: 'neon', font: 'oswald', hero: 'full', deep: '#050605', onDeep: '#f2fff0',
+      palet: p('#0b0c0b', '#131513', '#1b1e1b', '#f2fff0', '#97a296', '#262a26', '#b6ff3a', '#d9ff94') },
+    { ad: 'elektrik', font: 'oswald', hero: 'split', deep: '#05070d', onDeep: '#eef4ff',
+      palet: p('#0a0d14', '#11151f', '#18202d', '#eef4ff', '#8f9bb0', '#222b3a', '#29b6ff', '#8ad8ff') },
+    { ad: 'ates', font: 'grotesk', hero: 'stack', deep: '#0c0605', onDeep: '#fff2ec',
+      palet: p('#120c0b', '#1b1311', '#261a17', '#fff2ec', '#ad9790', '#33231f', '#ff4d1a', '#ff9a75') },
+    { ad: 'mor', font: 'oswald', hero: 'full', deep: '#07040c', onDeep: '#f6f0ff',
+      palet: p('#0e0a14', '#16111f', '#1f182b', '#f6f0ff', '#a196b2', '#2b2238', '#b45cff', '#d9a8ff') },
+  ],
+  kurum: [
+    { ad: 'fildisi', font: 'cormorant', hero: 'split', deep: '#14161c', onDeep: '#f6f3ec',
+      palet: p('#f6f3ec', '#fbf9f4', '#ebe6da', '#14161c', '#5e6068', '#ddd7c8', '#8a2c2c', '#cf8b7f') },
+    { ad: 'lacivert', font: 'playfair', hero: 'full', deep: '#0c1830', onDeep: '#f2f4f8',
+      palet: p('#f3f4f6', '#ffffff', '#e2e5eb', '#0c1830', '#55607a', '#d4d9e2', '#a3843f', '#d6bd84') },
+    { ad: 'orman', font: 'fraunces', hero: 'stack', deep: '#13241c', onDeep: '#f1f4ef',
+      palet: p('#f2f3ee', '#fafaf6', '#e2e5da', '#13241c', '#5a6a60', '#d5dacb', '#2f6b4f', '#8fc0a5') },
+    { ad: 'grafit', font: 'grotesk', hero: 'split', deep: '#121314', onDeep: '#f4f4f2',
+      palet: p('#f4f4f2', '#ffffff', '#e5e5e1', '#121314', '#5d5f62', '#d8d8d3', '#2457d6', '#86a7f2') },
   ],
 };
 
