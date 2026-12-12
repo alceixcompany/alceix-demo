@@ -82,4 +82,4 @@ const SET: Record<string, GorselSeti> = {
 
 
 export const gorselSeti = (sektor: string) => SET[sektor] || SET.genel;
-export const img = (id: string, w = 1200) => id.startsWith('http') ? id : `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=72`;
+export const img = (id: string, w = 1200) => id.includes('googleusercontent.com/') ? `${id}=w${w}-k-no` : id.startsWith('http') ? id : `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=72`;

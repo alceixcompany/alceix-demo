@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 const K = path.join(process.cwd(), 'src/data/firmalar');
 const SEKTOR = ['berber','kuafor','guzellik','restoran','kafe','oto-servis','galeri','dis','klinik','veteriner','emlak','hukuk','spor','egitim','genel'];
-const IZINLI = new Set(['logo','slug','ad','sektor','semt','sehir','adres','telefon','whatsapp','saatler','puan','yorumSayisi','hizmetler','hakkinda','renk','instagram','mapsUrl','kurulus','etiket','olusturma','tema']);
+const IZINLI = new Set(['logo','slug','ad','sektor','semt','sehir','adres','telefon','whatsapp','saatler','puan','yorumSayisi','hizmetler','hakkinda','renk','instagram','mapsUrl','kurulus','etiket','olusturma','tema','fotolar','baslik','alt']);
 let hata = 0; const dosyalar = fs.existsSync(K) ? fs.readdirSync(K).filter(f => f.endsWith('.json')) : [];
 for (const d of dosyalar) {
   const yaz = m => { console.error(`✗ ${d}: ${m}`); hata++; };

@@ -10,5 +10,16 @@
   "puan": 4.9,
   "yorumSayisi": 445,
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Emin+Emlak+Zeynep+Kamil%2C+Dr.+Fahri+Atabey+Cd.+No%3A116%2FB%2C+34668+%C3%9Csk%C3%BCdar%2F%C4%B0stanbul",
+  "baslik": [
+    "Zeynep Kamil’de",
+    "Üsküdar’ı",
+    "sokak sokak bilen ofis."
+  ],
+  "alt": "Satılık ve kiralık konutta ilk görüşmeden tapuya kadar yanınızdayız.",
+  "fotolar": [
+    "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QM1YNm3REj7aKJ-xMr-8cL0d1WI1u0FGRVKwegXJDXvaY6X6g8L1t5hWuRezr6_NZbbciGaFwValJ8v8YXw2GNyZkMFfzl6bv671fHEq-N36HWA2yVsmJvEPB3BK2YFTS-UmE",
+    "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QJYFuv31xZmg-uM1D2zcxnPXxkDictuaBklCWsFXieleXbBIL3lHAvj_nXooaLN2dP-A_CIGtKjA6a4DTXqyzwN7UWUmoUILB_-QkKetMAWCW-G-Ig_dVafI1tKEVFPskJCO6vK---m9xw",
+    "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Si7hqdb22cx3AeUwX3wSCe4llMKfF7dEQFUMOZMAg8AuUVc-e7QvpiG6kaiF_URJRoYSH4Bp06DI9clho7U04wu5IVm91FuO1821Nkpv7efDgFP__Au3RlhC-iZwAR8RHChdcf"
+  ],
   "olusturma": "2026-12-12"
 }

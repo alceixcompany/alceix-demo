@@ -9,5 +9,17 @@
   "whatsapp": "0538 985 84 41",
   "puan": 4.4,
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Karadeniz+Oto+Özel+Bakım+Servisi+Sultantepe,+Cumhuriyet+Cd.,+34674+Üsküdar/İstanbul",
+  "baslik": [
+    "Sultantepe’de",
+    "Cumhuriyet Caddesi’nin",
+    "oto bakım servisi."
+  ],
+  "alt": "Periyodik bakım, mekanik onarım ve arıza tespiti; aracınız hangi markaysa.",
+  "fotolar": [
+    "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9REiUEiUPiSQEnhKOPAQtNSugJ7vq6cUZsKzy-Wx6HfAX2hwfMmpvsroad3V4Uq3eONjn-6Yy9Azwv_RT5hi5hy-HhFF6XI7a-6pmLwPy098p1Ob1J12tG9z1Zttu-Da3JfbFvmRw",
+    "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Sao9WRtdg7gmbuwWAemSzALJWFnWJ11IWLegtI8eTnNO8K_Tz8AlOiRzYO7e7XP9qhoH_9o6jiUBUi52mAkTN4JfggtrHHGeytsCAh3fDAqoOCsohyXWNY6NliWUOHL9Upwz45",
+    "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RYQzBU_t-xMcyTrpGCnZ7HIjZsiMre96jnuhHq29BkzzfFfMTdpu6eTFtSSoiphHvGYi2YLg6LkOQz9f3G1-C6U_ORuh-Lzr0TRDT-RaBV0LqJ2AMyYL_s3Hw3SeYZxLncviDvm5hRR9Wb",
+    "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9R41GGMY5JvhkM6AZpJBm4Tf9BLyrofSol0aFNrci8QNRQD0pZBWA2gba9ygGN4z6wXfBYhoA5DNa24wlCI0a9qKOyNuGa59C4KpLjij6LagI6kt2wZoeLXVXM42_nPCtOtsb7G"
+  ],
   "olusturma": "2026-12-09"
 }

@@ -9,7 +9,7 @@ export interface FirmaHam {
   slug: string; ad: string; sektor: string; semt: string; sehir?: string; adres?: string;
   telefon?: string; whatsapp?: string; saatler?: string | string[]; puan?: number; yorumSayisi?: number;
   hizmetler?: (string | { ad: string; aciklama?: string })[]; hakkinda?: string; renk?: string;
-  instagram?: string; mapsUrl?: string; kurulus?: string; etiket?: string; logo?: string; tema?: string;
+  instagram?: string; mapsUrl?: string; kurulus?: string; etiket?: string; logo?: string; tema?: string; fotolar?: string[]; baslik?: [string, string, string]; alt?: string;
 }
 
 export interface Firma extends Omit<FirmaHam, 'tema'> {
@@ -55,7 +55,8 @@ export function firmaGetir(slug: string): Firma | null {
   const { anahtar, sektor } = sektorBul(h.sektor);
   const tema = temaBul(anahtar, h.slug, ayniSektor(h.sektor), h.tema);
   const temali: Sektor = { ...sektor, font: tema.v.font, palet: tema.v.palet };
-  const s: Sektor = h.renk ? { ...temali, palet: { ...temali.palet, accent: h.renk } } : temali;
+  const s0: Sektor = h.renk ? { ...temali, palet: { ...temali.palet, accent: h.renk } } : temali;
+  const s: Sektor = { ...s0, baslik: h.baslik?.length === 3 ? h.baslik : s0.baslik, alt: h.alt || s0.alt };
   const sehir = h.sehir || 'İstanbul';
   const adres = h.adres || `${h.semt}, ${sehir}`;
   const saatListe = Array.isArray(h.saatler) ? h.saatler : h.saatler ? [h.saatler] : [];
@@ -68,10 +69,16 @@ export function firmaGetir(slug: string): Firma | null {
         return { ad, ikon: (esl || yedek).ikon, aciklama: (typeof x !== 'string' && x.aciklama) || esl?.aciklama || yedek.aciklama };
       })
     : sektor.hizmetler;
-  const g0 = gorselSeti(anahtar);
+  const gs = gorselSeti(anahtar);
+  // İşletmenin kendi Google Haritalar fotoğrafları varsa onlar kullanılır; azsa sektör setiyle tamamlanır.
+  const fo = (h.fotolar || []).filter(Boolean);
+  const g0: GorselSeti = fo.length ? {
+    ...gs, hero: fo[0], about: fo[1] || fo[0],
+    galeri: [...fo.slice(2), ...(fo.length - 2 < 6 ? [gs.hero, gs.about, ...gs.galeri].slice(0, 6 - Math.max(0, fo.length - 2)) : [])],
+  } : gs;
   // Aynı sektördeki firmalar farklı kapak/hakkımızda fotoğrafı ve galeri sırası alır.
   const n = g0.galeri.length, k = tema.no * 2;
-  const g: GorselSeti = tema.no === 0 ? g0 : {
+  const g: GorselSeti = (tema.no === 0 || fo.length) ? g0 : {
     ...g0,
     hero: g0.galeri[(k) % n], about: g0.galeri[(k + 1) % n],
     galeri: [g0.hero, g0.about, ...g0.galeri].filter((x, i, a) => a.indexOf(x) === i && x !== g0.galeri[k % n] && x !== g0.galeri[(k + 1) % n]),
