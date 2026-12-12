@@ -55,7 +55,7 @@ export function firmaGetir(slug: string): Firma | null {
   const { anahtar, sektor } = sektorBul(h.sektor);
   const tema = temaBul(anahtar, h.slug, ayniSektor(h.sektor), h.tema);
   const temali: Sektor = { ...sektor, font: tema.v.font, palet: tema.v.palet };
-  const s0: Sektor = h.renk ? { ...temali, palet: { ...temali.palet, accent: h.renk } } : temali;
+  const s0: Sektor = h.renk ? { ...temali, palet: { ...temali.palet, accent: h.renk, accentLight: h.renk } } : temali;
   const s: Sektor = { ...s0, baslik: h.baslik?.length === 3 ? h.baslik : s0.baslik, alt: h.alt || s0.alt };
   const sehir = h.sehir || 'İstanbul';
   const adres = h.adres || `${h.semt}, ${sehir}`;

@@ -9,8 +9,13 @@ import { Label, Eylemler, BlogKartlari, Galeri, Ziyaret, Final, Sss, Neden, yol,
 /* Sektöre göre dört ayrı ana sayfa kompozisyonu. Ortak bölümler (ziyaret, SSS, blog, final) Site.tsx'ten gelir;
    kahraman alanı ve imza bölümleri her temada farklıdır. Uydurma yorum, sayı, ödül YOK — yalnız firmanın gerçek verisi. */
 
-const hakkindaMetni = (f: Firma) =>
-  f.hakkinda || `${f.ad}, ${f.semt} ${f.sehir}'da ${etiketOf(f).toLocaleLowerCase('tr-TR')} alanında hizmet veriyor. ${f.s.alt} İşimizi severek yapıyor, her misafirimizi ilk günkü özenle ağırlıyoruz.`;
+const hakkindaMetni = (f: Firma) => {
+  if (f.hakkinda) return f.hakkinda;
+  const yer = f.adres.split(',').slice(0, 2).join(',').trim();
+  const puan = f.puan && f.yorumSayisi ? ` Google'da ${f.yorumSayisi} kişi bizi değerlendirdi; ortalamamız ${String(f.puan).replace('.', ',')}.` : '';
+  const saat = f.saatListe.length && !/\d:\d\d/.test(f.s.alt) ? ` Çalışma saatlerimiz: ${f.saatListe.join(', ')}.` : '';
+  return `${f.ad} — ${yer}, ${f.semt}. ${f.s.alt}${puan}${saat} Sorunuz varsa arayın ya da WhatsApp'tan yazın.`;
+};
 
 function Puan({ f, sinif = '' }: { f: Firma; sinif?: string }) {
   if (!f.puan) return null;
@@ -248,7 +253,7 @@ export function KlinikAna({ f }: { f: Firma }) {
           <h1 id="h1">{s.baslik[0]} {s.baslik[1]} <em>{s.baslik[2]}</em></h1>
           <p className="lx-hero-lead">{s.alt}</p>
           <Eylemler f={f} />
-          <ul className="kl-trust">{f.g.maddeler.slice(0, 3).map(m => <li key={m}><LuCheck aria-hidden="true" /> {m}</li>)}</ul>
+          <Puan f={f} sinif="kl-puan" />
         </div>
         {h !== 'full' && <div className="kl-media tm-in d2">
           <img src={img(f.g.hero, 1100)} alt={`${f.ad} – ${etiketOf(f)}`} />
