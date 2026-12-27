@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hizmet Yönetim | Site ve Apartman Yönetimi</title>
+<meta name="description" content="Site, apartman ve plazalar için idari, mali ve teknik yönetim. Tasarım demosu.">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Hizmet Yönetim | Web sitesi demosu">
+<meta property="og:description" content="ALCEIX tarafından hazırlanan tasarım demosu.">
+<link rel="icon" href="/hizmet-yonetim/img/logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--f:Onest,"Segoe UI",system-ui,sans-serif;--disp:var(--f);--bg:#fff;--ink:#10263a;--soft:#4d6070;--petrol:#10263a;--deep:#0b2033;--teal:#0e7c93;--mist:#f3f6f8;--red:#0e7c93;--line:#d8e0e6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}main{scroll-margin-top:200px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--f);overflow-x:clip}
+h1,h2,h3{font-family:var(--disp);font-weight:600;line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.022em}
+h1{font-size:clamp(36px,4.4vw,62px);line-height:1.06}h2{font-size:clamp(29px,3.2vw,46px);line-height:1.12}h3{font-size:20px;line-height:1.2;letter-spacing:-.02em}
+p{margin:0;max-width:66ch;text-wrap:pretty}a{color:inherit}img{display:block;width:100%;height:100%;object-fit:cover}
+.in{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+.sec{padding-block:clamp(64px,8vw,120px)}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 24px;border:0;border-radius:8px;background:var(--red);color:#fff;font:600 16px/1.2 var(--f);text-decoration:none;cursor:pointer}
+.b:hover{background:#0a6175}.b.o{background:none;box-shadow:inset 0 0 0 1px currentColor;color:inherit}.b.o:hover{background:#ffffff1f}
+.l{font-weight:600;text-underline-offset:5px;text-decoration-thickness:2px;text-decoration-color:var(--teal)}
+:focus-visible{outline:3px solid #ffb400;outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.demo{background:var(--deep);color:#d5e0e9;font-size:13.5px;text-align:center;padding:6px 16px}.demo p{margin:auto}
+.top{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid var(--line)}
+.top .in{position:relative;display:flex;align-items:center;gap:26px;min-height:80px}
+.logo{flex:none;width:136px}.logo img{height:auto}
+.top nav{display:flex;gap:24px;margin-left:auto}.top nav a{text-decoration:none;font-weight:500;padding:12px 0;border-bottom:3px solid transparent}
+.top nav a:hover,.top nav a[aria-current]{border-color:var(--teal)}
+#mb{display:none;margin-left:auto;background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);padding-inline:16px}
+@media(max-width:960px){#mb{display:inline-flex}.top .cta{display:none}.top nav{display:none;position:absolute;inset:100% 0 auto;background:#fff;box-shadow:0 14px 24px #0b203326;flex-direction:column;gap:0;padding:8px 22px 18px}.top nav.on{display:flex}.top nav a{border-bottom:1px solid var(--line);font-size:18px}}
+</style>
+<div class="demo"><p>Tasarım demosu. ALCEIX tarafından hazırlandı, firmanın yayındaki resmî sitesi değildir.</p></div>
+<header class="top"><div class="in">
+<a class="logo" href="#anasayfa"><img src="/hizmet-yonetim/img/logo.png" alt="Hizmet Yönetim ana sayfa" width="767" height="360"></a>
+<button class="b" id="mb" aria-expanded="false" aria-controls="nav">Menü</button>
+<nav id="nav" aria-label="Ana menü"><a href="#hizmetler">Hizmetler</a><a href="#aidat-hesapla">Aidat hesapla</a><a href="#hakkimizda">Hakkımızda</a><a href="#rehber">Rehber</a><a href="#iletisim">İletişim</a></nav>
+<a class="b cta" href="#iletisim">Teklif isteyin</a>
+</div></header>
+
+<main id="anasayfa" data-t="Ana sayfa">
+<style>
+.hero{position:relative;min-height:max(620px,calc(100svh - 112px));margin-top:0;background:var(--deep);color:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:34px;overflow:hidden;padding-top:clamp(64px,13vh,150px)}
+.kam{position:absolute;inset:0;container-type:size}
+.sah{position:absolute;top:0;aspect-ratio:1920/1274;width:max(100cqw,150.8cqh);left:calc((100cqw - max(100cqw,150.8cqh))*.66);animation:yak 14s ease-out both}
+@keyframes yak{from{transform:scale(1.07)}to{transform:none}}
+.sah img{position:absolute;inset:0}.sah .k{opacity:0;transition:opacity 1.1s ease}.sah .k.on{opacity:1}.sah .k.los{opacity:.06;transition-duration:.6s}
+.kam::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#081d30d6,#081d307a 34%,#081d3000 50%),linear-gradient(0deg,#081d30f2 3%,#081d3000 38%)}
+.hero .in{position:relative;width:100%}
+.hero h1{font-size:clamp(38px,4.7vw,70px);line-height:1.07;letter-spacing:-.028em;max-width:10.2em}
+.ac p{font-size:19px;color:#dce7ef;max-width:46ch;margin:22px 0 30px}.ac div{display:flex;flex-wrap:wrap;gap:12px}
+.alt{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px 48px;align-items:end;padding-bottom:34px}
+.cv{min-height:138px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px}.cv b{font-size:21px;font-weight:600}.cv span{color:#d6e6f2;line-height:1.5}.cv a{font-weight:600;color:#fff;padding-block:6px}
+.zil{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;padding:0;border-radius:12px;overflow:hidden;background:#ffffff2b;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 0 0 1px #ffffff2b}
+.zil button{min-height:92px;padding:16px;border:0;border-radius:0;background:#0b2033a8;color:#fff;font:500 15.5px/1.3 var(--f);text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:10px;cursor:pointer;transition:background .25s,color .25s}
+.zil button:hover{background:#1b3a55d9}.zil u{width:9px;height:9px;border-radius:50%;background:#ffffff59;transition:.3s}
+.zil button[aria-pressed=true]{background:#fff;color:var(--ink)}.zil [aria-pressed=true] u{background:var(--teal);box-shadow:0 0 0 4px #0e7c9330}
+@media(max-width:900px){.hero{padding-top:56px}.alt{grid-template-columns:minmax(0,1fr)}.kam::after{background:linear-gradient(180deg,#081d30d1,#081d30b0 45%,#081d3080 60%),linear-gradient(0deg,#081d30fa 26%,#081d3000 68%)}.hero h1{font-size:clamp(36px,9.2vw,60px)}.cv{min-height:150px}}
+@media(max-width:620px){.zil{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;margin-inline:-16px;border-radius:0;background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:8px 16px;scrollbar-width:none}.zil button{flex:0 0 142px;scroll-snap-align:start;scroll-margin-left:16px;background:#20394fe6;border-radius:10px}}
+</style>
+<section class="hero"><div class="kam"><div class="sah" id="sah"><img src="/hizmet-yonetim/img/gece.jpg" alt="Akşam vakti pencereleri ışıklı, bahçeli bir apartman sitesi"></div></div>
+<div class="in ac"><h1>Site ve apartman yönetiminde tek muhatabınız</h1><p>Aidat, bakım, temizlik ve genel kurul süreçlerini yürütür, her harcamayı belgesiyle raporlarız.</p><div><a class="b" href="#iletisim">Teklif isteyin</a><a class="b o" href="#hizmetler">Hizmetleri inceleyin</a></div></div>
+<div class="in alt"><div class="cv" id="scr" aria-live="polite"><b>Binanızın ihtiyacı nedir?</b><span>Konuyu seçin, süreci nasıl yürüttüğümüzü görün.</span></div><div class="zil" id="zil" role="group" aria-label="Sorununuzu seçin"></div></div></section>
+
+<style>
+.iki{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(32px,6vw,100px);align-items:start}
+.iki h2{margin-bottom:clamp(24px,4vw,52px);grid-column:1/-1}
+.ls button{display:block;width:100%;text-align:left;border:0;background:none;padding:17px 0;border-top:1px solid var(--line);color:#5d7282;font:500 clamp(21px,1.9vw,27px)/1.25 var(--f);letter-spacing:-.015em;cursor:pointer;transition:color .3s}
+.ls button:hover,.ls [aria-expanded=true]{color:var(--ink)}
+.ls div{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1);visibility:hidden}.ls div.on{grid-template-rows:1fr;visibility:visible}.ls div p{overflow:hidden;color:var(--soft);font-size:17.5px}.ls div.on p{padding-bottom:20px}
+.fr{position:sticky;top:112px;height:min(620px,72vh);border-radius:12px;overflow:hidden;background:var(--deep)}.fr img{position:absolute;inset:0;opacity:0;transform:scale(1.08);transition:opacity .6s,transform 1.4s cubic-bezier(.2,.8,.2,1)}.fr img.on{opacity:1;transform:none}
+@media(max-width:820px){.iki{grid-template-columns:minmax(0,1fr)}.fr{position:relative;top:0;height:min(76vw,430px);order:-1;margin-bottom:18px}.iki h2{order:-2}}
+</style>
+<section class="sec"><div class="in iki"><h2>Binanın bütün hizmetleri tek yönetim planında</h2><div class="ls" id="ls"></div><div class="fr" id="fr"></div></div></section>
+
+<style>
+.ay{background:var(--mist)}.ay .in>p{color:var(--soft);font-size:18px;margin-top:18px}
+.ay ol{list-style:none;margin:clamp(34px,5vw,64px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.ay li{padding:26px 26px 6px 0;min-height:230px;display:flex;flex-direction:column}.ay li+li{border-left:1px solid var(--line);padding-left:26px}
+.ay b{font:500 clamp(32px,3vw,44px)/1 var(--f);letter-spacing:-.03em;color:var(--teal);white-space:nowrap}.ay h3{margin-top:44px}.ay li p{margin-top:8px;font-size:16px;line-height:1.5}.ay li p{color:var(--soft)}.ay .in>.not{color:var(--soft);font-size:14px;margin-top:22px}
+@media(max-width:940px){.ay ol{grid-template-columns:repeat(2,minmax(0,1fr))}.ay li{min-height:200px}.ay li:nth-child(3){border-left:0;padding-left:0}}@media(max-width:560px){.ay ol{grid-template-columns:minmax(0,1fr)}.ay li,.ay li+li{min-height:0;border-left:0;padding:20px 0;border-bottom:1px solid var(--line)}.ay h3{margin-top:14px}}
+</style>
+<section class="sec ay"><div class="in"><h2>Aylık yönetim takvimi</h2><p>Ay başında ne yapılacağı bellidir, ay sonunda ne yapıldığı rapordadır.</p>
+<ol><li><b>1–7</b><h3>Aidat</h3><p>Aidatlar tahakkuk eder, dairelere bildirim gider.</p></li><li><b>8–14</b><h3>Denetim</h3><p>Ortak alanlar gezilir, eksikler not alınır.</p></li><li><b>15–21</b><h3>Bakım</h3><p>Asansör, hidrofor ve jeneratörün takvimdeki bakımı yapılır.</p></li><li><b>22–30</b><h3>Rapor</h3><p>Gelir gider tablosu faturalarıyla kapatılır, kat maliklerine iletilir.</p></li></ol>
+<p class="not">Örnek plandır. Her binanın takvimi keşiften sonra hazırlanır.</p></div></section>
+
+<style>
+.da .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px clamp(32px,6vw,100px);align-items:center}.da p{color:var(--soft);font-size:18px;margin-top:16px}.da .b{margin-top:26px}
+.da output{display:block;font:500 clamp(56px,7.6vw,112px)/1 var(--f);letter-spacing:-.045em;white-space:nowrap;font-variant-numeric:tabular-nums}.da output small{font-size:.3em;letter-spacing:-.02em;margin-left:.2em}
+.da label{display:flex;justify-content:space-between;font-weight:600;margin:26px 0 4px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;min-height:44px;padding:0;border:0;background:none;cursor:grab}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:9px;background:linear-gradient(90deg,var(--teal) var(--v,30%),var(--line) var(--v,30%))}input[type=range]::-moz-range-track{height:10px;border-radius:9px;background:linear-gradient(90deg,var(--teal) var(--v,30%),var(--line) var(--v,30%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-12px;border-radius:50%;background:var(--teal);border:5px solid #fff;box-shadow:0 2px 10px #0a223666}input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--teal);border:5px solid #fff;box-shadow:0 2px 10px #0a223666}
+@media(max-width:820px){.da .in{grid-template-columns:minmax(0,1fr)}.da output{font-size:clamp(56px,17vw,110px)}}
+.yz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px}.yz a{text-decoration:none;display:block}.yz img{aspect-ratio:4/3;height:auto;border-radius:12px;margin-bottom:18px}.yz p{color:var(--soft);margin-top:8px}.yz a:hover h3{color:var(--teal)}
+@media(max-width:760px){.yz{grid-template-columns:minmax(0,1fr)}}
+.sb{height:210vh;background:var(--deep)}.sb>div{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;align-items:end}.sb img{position:absolute;inset:0;object-position:60% 40%}.sb #gn{clip-path:inset(0 0 0 calc(100% - var(--p,0)*100%))}
+.sb i{position:absolute;inset:0 auto 0 calc(100% - var(--p,0)*100%);width:3px;background:#fff;box-shadow:none}
+.kt{position:relative;margin:max(16px,3vw);padding:clamp(24px,3vw,42px);border-radius:12px;background:#fff;color:var(--ink);width:min(560px,calc(100% - 32px));display:grid;gap:16px;justify-items:start}.kt p{color:var(--soft);font-size:18px}.kt div{display:flex;flex-wrap:wrap;gap:10px}.kt .o{color:var(--ink)}
+@media(max-width:560px){.kt{margin:16px}}@media (prefers-reduced-motion:reduce){.sb{height:auto}.sb #gn{clip-path:none}.sb i{display:none}}
+</style>
+<section class="sec da"><div class="in"><div><h2>Aidatınızı şeffaf bir hesaba dayandırın</h2><p>Daire başına düşen tutarı görmek için daire sayısını değiştirin. Örnek, ayda 67.000 TL gideri olan bir binadır.</p><a class="b" href="#aidat-hesapla">Kendi giderinizi girin</a></div><div><output id="do" for="d-daire"></output><label for="d-daire"><span>Daire sayısı</span><span id="dn"></span></label><input type="range" id="d-daire" min="8" max="120" value="24"></div></div></section>
+<section class="sec" style="padding-top:0"><div class="in"><h2>Kat malikleri için rehber</h2><div class="yz" data-yz></div></div></section>
+<section class="sb" id="sb"><div><img src="/hizmet-yonetim/img/isik.jpg" alt="Sitenin akşam görünümü"><img id="gn" src="/hizmet-yonetim/img/site.jpg" alt="Aynı sitenin gündüz görünümü"><i></i><div class="kt"><h2>Binanız için teklif alın</h2><p>Yerinde inceleme yapar, binanıza özel yönetim planını ve teklifi hazırlarız.</p><div><a class="b" href="#iletisim">Teklif isteyin</a><a class="b o" href="https://wa.me/905401070734">WhatsApp'tan yazın</a></div></div></div></section>
+</main>
+
+<style>
+.ust{color:#fff;background:linear-gradient(90deg,#0b2033f0,#0b203359),url(/hizmet-yonetim/img/isik.jpg) 50% 38%/cover}.ust .in{padding-block:clamp(72px,12vh,130px) clamp(44px,6vw,76px);display:grid;gap:18px}.ust p{font-size:18px;color:#d3e9ed}
+.hz{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:12px clamp(28px,6vw,90px);padding:34px 0;border-bottom:1px solid var(--line)}.hz h2{font-size:clamp(23px,2.1vw,30px)}.hz ul{margin:14px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}.hz li{background:var(--mist);padding:6px 12px;border-radius:6px;font-size:14.5px}
+.ser{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:8px}.ser img{border-radius:12px;height:clamp(150px,24vw,330px)}
+@media(max-width:760px){.hz{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main id="hizmetler" data-t="Hizmetler" hidden>
+<div class="ust"><div class="in"><h1>Hizmetler</h1><p>İdari, mali, teknik ve saha işleri tek yönetim planında. Tamamını da alabilirsiniz, yalnızca ihtiyacınız olanı da konuşabiliriz.</p></div></div>
+<div class="ser"><img src="/hizmet-yonetim/img/avlu.jpg" alt="Oturma alanlı site avlusu"><img src="/hizmet-yonetim/img/teknik.jpg" alt="Elektrik panosunda çalışan teknisyen"><img src="/hizmet-yonetim/img/toplanti.jpg" alt="Masa etrafında toplantı yapan kişiler"></div>
+<div class="in" style="padding-block:20px 80px"><div id="hzl"></div><p style="margin-top:40px"><a class="b" href="#iletisim">Teklif isteyin</a></p></div>
+</main>
+
+<style>
+.hesap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px clamp(28px,5vw,72px);align-items:start}
+.r{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+input,select,textarea{width:100%;min-height:46px;padding:10px 12px;font:16px/1.4 var(--f);color:var(--ink);background:#fff;border:1px solid #8496a4;border-radius:8px}
+.r input{text-align:right}
+.son2{position:sticky;top:100px;background:var(--petrol);color:#fff;padding:30px;border-radius:12px;display:grid;gap:8px}.son2 output{font:700 clamp(42px,5vw,60px)/1 var(--disp)}.son2 p{color:#d3e9ed}
+.bar{display:grid;gap:9px;margin-top:14px;font-size:14.5px}.bar div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px}.bar i{grid-column:1/-1;height:6px;background:#5fb3c5;border-radius:2px;min-width:2px}
+@media(max-width:820px){.hesap{grid-template-columns:minmax(0,1fr)}.son2{position:static}.r{grid-template-columns:minmax(0,1fr) 124px}}
+</style>
+<main id="aidat-hesapla" data-t="Aidat hesapla" hidden>
+<div class="ust"><div class="in"><h1>Aidat hesaplama</h1><p>Aylık giderleri kendi binanıza göre değiştirin. Tutarlar örnektir, piyasa fiyatı değildir.</p></div></div>
+<div class="in sec hesap"><form id="hf"></form>
+<aside class="son2"><span>Daire başına aylık</span><output id="ho"></output><p id="ht"></p><div class="bar" id="hb"></div></aside></div>
+<div class="in" style="padding-bottom:80px"><p>Bu araç gideri dairelere eşit böler. Kanunda kapıcı, bahçıvan ve bekçi gibi giderler eşit, bakım, onarım ve sigorta gibi giderler arsa payı oranında paylaşılır; yönetim planınız farklı bir yöntem belirlemiş olabilir. Kesin tutar, genel kurulda onaylanan işletme projesiyle belirlenir.</p><p style="margin-top:22px"><a class="b" href="#iletisim">Bütçenizi birlikte çıkaralım</a></p></div>
+</main>
+
+<style>
+.hak{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px clamp(28px,6vw,90px);align-items:center}.hak img{border-radius:12px;aspect-ratio:4/3;height:auto}.hak p+p{margin-top:16px}.hak h2{margin-bottom:20px}
+.ad{margin:36px 0 0;padding:0;list-style:none;counter-reset:a;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}.ad li{counter-increment:a}.ad li::before{content:counter(a);display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--red);color:#fff;font:600 21px var(--disp);margin-bottom:16px}.ad p{font-size:15.5px;color:var(--soft);margin-top:6px}
+details{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:18px 0;font:600 20px/1.3 var(--disp)}details p{padding-bottom:20px;color:var(--soft)}
+@media(max-width:820px){.hak{grid-template-columns:minmax(0,1fr)}.ad{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.ad{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main id="hakkimizda" data-t="Hakkımızda" hidden>
+<div class="ust"><div class="in"><h1>Hakkımızda</h1><p>Hizmet Yönetim, apartman, site ve plazaların idari, mali ve teknik işlerini üstlenir.</p></div></div>
+<section class="sec"><div class="in hak"><div><h2>Şeffaf, planlı ve kayıtlı yönetim</h2><p>Bir binanın düzeni, güvenliği ve değerinin korunması birlikte ele alınması gereken bir iş. Biz de her binaya kendi ihtiyacına göre bir plan çıkarıyoruz.</p><p>Gelir ve giderler kayıt altında tutulur, bakım takvime bağlanır, kat malikleri ne yapıldığını düzenli raporlardan görür. Bir soru olduğunda aranacak yer bellidir.</p></div><img src="/hizmet-yonetim/img/havuz.jpg" alt="Havuzlu ve peyzajlı bir site bahçesi"></div></section>
+<section class="sec" style="background:var(--mist)"><div class="in"><h2>Yönetimi nasıl devralıyoruz?</h2><ol class="ad"><li><h3>Tanışma</h3><p>Binanın durumunu, sorunlarını ve beklentinizi dinleriz.</p></li><li><h3>Keşif ve plan</h3><p>Yerinde bakar, size özel yönetim planını ve teklifi hazırlarız.</p></li><li><h3>Devir</h3><p>Defter, evrak, sözleşme ve hesapları tutanakla teslim alırız.</p></li><li><h3>Takip ve rapor</h3><p>İşleri kayda alır, düzenli raporla sizi bilgilendiririz.</p></li></ol></div></section>
+<section class="sec"><div class="in"><h2 style="margin-bottom:20px">Sık sorulanlar</h2>
+<details open><summary>Hangi binalarla çalışıyorsunuz?</summary><p>Tek apartmanlar, çok bloklu siteler ve plazalar. Kapsamı keşiften sonra binanın büyüklüğüne ve ihtiyacına göre belirleriz.</p></details>
+<details><summary>Yönetimi size devretmek için ne gerekiyor?</summary><p>Yönetici, kat maliklerinin hem sayı hem arsa payı çoğunluğuyla atanır. Genel kurulun hazırlığında ve evrak düzeninde destek veririz.</p></details>
+<details><summary>Aidatların nereye harcandığını nasıl görürüz?</summary><p>Gelir ve giderler belgeleriyle kaydedilir, kat maliklerine düzenli rapor olarak sunulur.</p></details>
+<details><summary>Arızaları nasıl bildiririz?</summary><p>Telefon, WhatsApp veya e-postayla. Talep kayda alınır ve sonuçlanana kadar takip edilir.</p></details></div></section>
+</main>
+
+<main id="rehber" data-t="Rehber" hidden>
+<div class="ust"><div class="in"><h1>Rehber</h1><p>Aidat, genel kurul ve yönetici seçimi hakkında kısa, güncel cevaplar.</p></div></div>
+<div class="in sec" style="padding-top:30px"><div class="yz" data-yz></div></div>
+</main>
+<style>
+.yazi .in{max-width:800px}.yazi h1{font-size:clamp(36px,5vw,62px)}.yazi h2{font-size:26px;margin:38px 0 12px}.yazi p+p{margin-top:14px}.yazi .kapak{height:clamp(240px,34vw,460px)}.yazi .g{font-size:18.5px;font-weight:500}.yazi ul{padding-left:20px}.yazi li{margin:8px 0}
+</style>
+<div id="yazilar"></div>
+
+<style>
+.ilt{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:44px clamp(28px,6vw,90px);align-items:start}
+form.tk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}form.tk label{display:grid;gap:6px;font-weight:600;font-size:15px}form.tk .w{grid-column:1/-1}
+.kn{display:grid;gap:22px}.kn div{border-top:2px solid var(--ink);padding-top:12px}.kn b{display:block;font-size:15px;font-weight:500;color:var(--soft)}.kn a,.kn span{font:600 21px/1.3 var(--disp);overflow-wrap:anywhere}
+#fm{font-weight:600}
+@media(max-width:820px){.ilt{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){form.tk{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main id="iletisim" data-t="İletişim" hidden>
+<div class="ust"><div class="in"><h1>Teklif isteyin</h1><p>Binanızı kısaca anlatın. Mesajınız WhatsApp'ta hazır açılır, gönderimi siz onaylarsınız.</p></div></div>
+<div class="in sec ilt"><form class="tk" id="tf" novalidate>
+<label>Adınız<input id="f-ad" autocomplete="name"></label><label>Telefonunuz<input id="f-tel" type="tel" autocomplete="tel" placeholder="05XX XXX XX XX"></label>
+<label>İlçe<input id="f-ilce"></label><label>Daire sayısı<input id="f-daire" type="number" min="1" inputmode="numeric"></label>
+<label class="w">Konu<select id="f-konu"><option>Tam yönetim teklifi</option><option>Mali ve aidat yönetimi</option><option>Teknik bakım ve onarım</option><option>Temizlik ve ortak alan</option><option>Güvenlik ve personel</option><option>Genel kurul ve evrak</option></select></label>
+<label class="w">Eklemek istedikleriniz<textarea id="f-not" rows="4"></textarea></label>
+<div class="w"><a class="b" id="fg" href="https://wa.me/905401070734" target="_blank" rel="noopener">WhatsApp'ta açın</a></div><p class="w" id="fm" role="status"></p></form>
+<div class="kn"><div><b>Telefon</b><a href="tel:+905401070734">0540 107 07 34</a></div><div><b>E-posta</b><a href="mailto:hizmetsiteyonetim@gmail.com">hizmetsiteyonetim@gmail.com</a></div><div><b>Çalışma saatleri</b><span>Hafta içi 09:00 – 18:00</span></div><div><b>Instagram</b><a href="https://www.instagram.com/hizmetyonetim/">@hizmetyonetim</a></div></div></div>
+</main>
+
+<style>
+.not{font-size:14px;color:var(--soft);margin-top:30px}
+footer{background:var(--deep);color:#d3e9ed}footer .in{padding-block:52px 26px}
+.fg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr) minmax(0,4fr);gap:36px}.fg img{width:170px;height:auto;margin-bottom:16px}.fg a{display:block;padding:7px 0;text-decoration:none;overflow-wrap:anywhere}.fg a:hover{text-decoration:underline}
+.im{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px;border-top:1px solid #ffffff33;margin-top:38px;padding-top:20px;font-size:14.5px}
+@media(max-width:700px){.fg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer><div class="in"><div class="fg"><div><img src="/hizmet-yonetim/img/logo-beyaz.png" alt="Hizmet Yönetim"><p>Apartman, site ve plazalar için şeffaf ve planlı yönetim.</p></div><div><a href="#hizmetler">Hizmetler</a><a href="#aidat-hesapla">Aidat hesapla</a><a href="#hakkimizda">Hakkımızda</a><a href="#rehber">Rehber</a></div><div><a href="tel:+905401070734">0540 107 07 34</a><a href="mailto:hizmetsiteyonetim@gmail.com">hizmetsiteyonetim@gmail.com</a><a href="https://www.instagram.com/hizmetyonetim/">Instagram</a></div></div>
+<div class="im"><span>© 2026 Hizmet Yönetim</span><a href="https://alceix.com">Hakları Alceix tarafından saklıdır</a></div></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const Z=[
+['Asansör ve teknik arıza','Arızayı kayda alır, bakım firmasını yönlendirir, iş bitene kadar takip ederiz. Periyodik bakımlar takvime bağlanır.','hizmetler','Teknik bakımı inceleyin'],
+['Aidat tahsilatı','Tahakkuk ve tahsilatı düzenli yürütür, gecikenleri takip eder, gelir gideri raporlarız.','rehber-gecikme','Gecikme kuralını okuyun'],
+['Temizlik ve denetim','Günlük ve periyodik temizlik planı kurar, ortak alanları düzenli denetleriz.','hizmetler','Temizlik hizmetini inceleyin'],
+['Genel kurul','Çağrı, gündem, tutanak ve karar defteri sürecini sizinle birlikte yürütürüz.','rehber-genel-kurul','Genel kurul rehberini okuyun'],
+['Yönetim devri','Defter, evrak ve hesapların devrini planlar, binayı tutanakla teslim alırız.','hakkimizda','Devir adımlarını görün']];
+const K=[[[59.8,18.1,10.5,11.8],[35.9,37.3,5,8.5],[21.3,45.7,4.5,7.1],[77.1,47.3,4.1,8.5]],[[59.8,32.6,10.3,12.7],[48,46.5,5,10.1],[32.1,39.2,3.9,7.7],[24.7,40.1,4.4,6.6],[77.1,36.3,4.1,7.9]],[[59.8,46.8,10.4,12.7],[71.8,23,5.9,13.2],[36,27.7,4.8,8.9],[21.3,51.3,4.5,7.5],[16,50.5,8.4,6.1]],[[59.7,59.1,10.2,9.7],[71.9,35.5,5.9,12.5],[47.8,20.1,5.2,10.4],[32,47.5,3.7,7.5],[16,38.6,8.4,6.1]],[[71.9,48,6,11.8],[72.2,59,6.3,9],[48,33.1,5,10.3],[35.9,46.6,5,8.2],[32.1,30.8,3.7,7.8],[21.3,40.5,4.5,7.5],[77.1,58.3,4.1,8.3]]];
+// her zilin kendi pencereleri var: ışıklı fotoğraf yalnızca o pencerelerde görünür
+K.forEach((g,i)=>{const m=new Image();m.src='/hizmet-yonetim/img/isik.jpg';m.alt='';m.className='k';const c=g.map(w=>`linear-gradient(#000,#000) ${w[0]-w[2]/2<0?0:((w[0]-w[2]/2)/(100-w[2])*100).toFixed(2)}% ${((w[1]-w[3]/2)/(100-w[3])*100).toFixed(2)}%/${w[2]}% ${w[3]}% no-repeat`).join(',');m.style.webkitMask=c;m.style.mask=c;$('sah').append(m);setTimeout(()=>m.classList.add('on'),500+i*420)});
+$('zil').innerHTML=Z.map(z=>`<button type="button" aria-pressed="false"><u></u>${z[0]}</button>`).join('');
+$('zil').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=[...$('zil').children],n=k.indexOf(b);k.forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('.sah .k').forEach((m,i)=>{m.classList.add('on');m.classList.toggle('los',i!==n)});const z=Z[n];$('scr').innerHTML=`<b>${z[0]}</b><span>${z[1]}</span><a href="#${z[2]}">${z[3]}</a>`};
+
+const H=[
+['Site yönetimi','Çok bloklu sitelerin idari, mali ve saha işlerini tek plan içinde yürütürüz.',['Blok ve daire takibi','Ortak alan planı','Kararların uygulanması']],
+['Apartman yönetimi','Apartmanın günlük işleyişini, ortak alan düzenini ve sakinlerle iletişimi üstleniriz.',['Günlük takip','Ortak alan düzeni','Sakin talepleri']],
+['Mali ve aidat yönetimi','Aidat tahsilatı ve gelir gider takibi belgeli bir düzende yürür. Kim ödedi, para nereye gitti, görürsünüz.',['Tahakkuk ve tahsilat','Gelir gider kontrolü','Mali rapor']],
+['Teknik bakım ve onarım','Asansör, elektrik, tesisat ve ortak ekipmanın bakımını takvime bağlar, arızayı sonuçlanana kadar izleriz.',['Periyodik bakım','Arıza kaydı','Tedarikçi koordinasyonu']],
+['Temizlik ve ortak alan','Merdiven, asansör, otopark ve bahçenin temizliğini planlar ve denetleriz.',['Günlük temizlik','Periyodik temizlik','Malzeme takibi']],
+['Güvenlik ve personel','Güvenlik, temizlik ve saha personelinin görev planını ve sürekliliğini koordine ederiz.',['Vardiya planı','Saha koordinasyonu','Kalite kontrolü']],
+['Hukuki ve idari süreçler','Kat Mülkiyeti Kanunu çerçevesinde genel kurul, karar ve evrak düzenini takip ederiz.',['Genel kurul takibi','Karar ve evrak arşivi','Hukuki koordinasyon']],
+['Bütçe ve raporlama','Yıllık bütçeyi planlar, giderleri denetler, mali durumu kat malikleriyle paylaşırız.',['Yıllık bütçe','Gider kontrolü','Düzenli rapor']]];
+$('hzl').innerHTML=H.map(h=>`<section class="hz"><h2>${h[0]}</h2><div><p>${h[1]}</p><ul>${h[2].map(x=>`<li>${x}</li>`).join('')}</ul></div></section>`).join('');
+
+const F=['avlu','havuz','lobi','teknik','temizlik','guvenlik','toplanti','site'];
+$('ls').innerHTML=H.map((h,i)=>`<button type="button" id="b${i}" aria-expanded="${!i}" aria-controls="p${i}">${h[0]}</button><div id="p${i}" class="${i?'':'on'}"><p>${h[1]}</p></div>`).join('');
+$('fr').innerHTML=F.map((f,i)=>`<img src="/hizmet-yonetim/img/${f}.jpg" alt="" class="${i?'':'on'}"${f=='guvenlik'?' style="object-position:50% 12%"':''}>`).join('');
+const sec=n=>H.forEach((h,i)=>{$('b'+i).setAttribute('aria-expanded',i===n);$('p'+i).classList.toggle('on',i===n);$('fr').children[i].classList.toggle('on',i===n)});
+$('ls').onclick=e=>{const b=e.target.closest('button');b&&sec(+b.id.slice(1))};
+
+const Y=[
+['rehber-isletme-projesi','toplanti','İşletme projesini artık genel kurul onaylıyor','2026 değişikliğinden sonra aidat nasıl belirleniyor?',
+`<p class="g">22 Mayıs 2026'da Resmî Gazete'de yayımlanan 7579 sayılı Kanun, aidatın dayanağı olan işletme projesinin kuralını değiştirdi.</p>
+<h2>İşletme projesi nedir?</h2><p>Binanın bir yıllık tahminî gelir ve giderini, her kat malikinin ödeyeceği avansı gösteren belgedir. Aidat bu belgeye dayanır.</p>
+<h2>Ne değişti?</h2><p>Projeyi artık kat malikleri genel kurulu onaylıyor. Onaylı bir proje yoksa yönetici gecikmeden geçici bir işletme projesi hazırlıyor ve kat maliklerine bildiriyor. Genel kurulun bu projeyi en geç üç ay içinde karara bağlaması gerekiyor.</p>
+<h2>Ne yapmalısınız?</h2><ul><li>Binanızın onaylı bir işletme projesi olup olmadığını yöneticinize sorun.</li><li>Projenin size imza karşılığı veya taahhütlü mektupla bildirildiğini kontrol edin.</li><li>Gider kalemlerini inceleyip genel kurula sorularınızla gidin.</li></ul>`],
+['rehber-gecikme','lobi','Aidat gecikirse ne olur?','Aylık yüzde 5 gecikme tazminatı ve başlama şartı.',
+`<p class="g">Aidatını zamanında ödemeyen kat maliki, geciktiği günler için aylık yüzde 5 hesabıyla gecikme tazminatı öder (Kat Mülkiyeti Kanunu, madde 20).</p>
+<h2>Bir örnek</h2><p>2.000 TL aidat 15 gün gecikirse, aylık tazminat 100 TL olduğundan 15 güne düşen tutar yaklaşık 50 TL'dir.</p>
+<h2>Bildirim neden önemli?</h2><p>Tazminatın işleyebilmesi için aidat kararının veya işletme projesinin kat malikine usulüne uygun bildirilmiş olması ya da malikin kararın alındığı toplantıya katılmış olması aranır.</p>
+<h2>Ödeme hiç yapılmazsa</h2><p>Yönetici icra takibi başlatabilir veya dava yoluna gidebilir. Çoğu gecikme ise düzenli hatırlatma ve açık bir hesap dökümüyle bu noktaya gelmeden çözülür.</p>`],
+['rehber-genel-kurul','avlu','Genel kurul için kaç kişi gerekir?','Çağrı süresi, yeter sayı ve ikinci toplantı.',
+`<p class="g">İlk toplantı, kat maliklerinin hem sayı hem arsa payı bakımından yarısından fazlasıyla toplanır.</p>
+<h2>Çoğunluk sağlanamazsa</h2><p>İkinci toplantı en geç 15 gün sonra yapılır. İki toplantı arasında en az 7 gün bırakılır. İkinci toplantıda karar, katılanların salt çoğunluğuyla alınır.</p>
+<h2>Toplantı ne zaman yapılır?</h2><p>Yönetim planında yazan zamanda. Planda bir zaman yoksa takvim yılının ilk ayında.</p>
+<h2>Çağrı yaparken</h2><ul><li>Olağanüstü toplantı için çağrı en az 15 gün önce, imza karşılığı veya taahhütlü mektupla yapılır.</li><li>Toplantının sebebi yazılır.</li><li>İkinci toplantının yeri ve tarihi ilk çağrıda belirtilir.</li></ul>
+<h2>Yönetici şart mı?</h2><p>Binada sekiz veya daha fazla bağımsız bölüm varsa yönetici atanması zorunludur.</p>`]];
+document.querySelectorAll('[data-yz]').forEach(d=>d.innerHTML=Y.map(y=>`<a href="#${y[0]}"><img src="/hizmet-yonetim/img/${y[1]}.jpg" alt="" loading="lazy"><h3>${y[2]}</h3><p>${y[3]}</p></a>`).join(''));
+$('yazilar').innerHTML=Y.map(y=>`<main class="yazi" id="${y[0]}" data-t="${y[2]}" hidden><img class="kapak" src="/hizmet-yonetim/img/${y[1]}.jpg" alt="" loading="lazy"><article class="in sec"><p style="margin-bottom:16px"><a class="l" href="#rehber">Tüm yazılar</a></p><h1 style="margin-bottom:22px">${y[2]}</h1>${y[4]}<p class="not">Genel bilgilendirmedir, hukuki danışmanlık yerine geçmez. Yönetim planınızı da kontrol edin.</p><p style="margin-top:26px"><a class="b" href="#iletisim">Bize danışın</a></p></article></main>`).join('');
+
+const G=[['daire','Daire sayısı',24],['personel','Kapıcı ve personel',38000],['temiz','Temizlik malzemesi',3500],['elektrik','Ortak elektrik ve su',7500],['asansor','Asansör bakımı',3000],['yonetim','Yönetim ücreti',9000],['onarim','Onarım payı',6000]];
+$('hf').innerHTML=G.map(g=>`<label class="r"><span>${g[1]}${g[0]=='daire'?'':' (TL)'}</span><input id="h-${g[0]}" type="number" min="0" inputmode="numeric" value="${g[2]}"></label>`).join('');
+$('hf').onsubmit=e=>e.preventDefault();
+const tl=n=>Math.round(n).toLocaleString('tr-TR')+' TL';
+const calc=()=>{const v=G.map(g=>Math.max(0,+$('h-'+g[0]).value||0)),n=Math.floor(v[0]),t=v.slice(1).reduce((a,b)=>a+b,0),m=Math.max(...v.slice(1),1);
+$('ho').textContent=n?tl(t/n):'–';$('ht').textContent=n?`Aylık toplam gider ${tl(t)}`:'Daire sayısını girin.';
+$('hb').innerHTML=G.slice(1).map((g,i)=>`<div><span>${g[1]}</span><span>${tl(v[i+1])}</span><i style="width:${v[i+1]/m*100}%"></i></div>`).join('')};
+$('hf').oninput=calc;calc();
+
+const dr=$('d-daire'),dc=()=>{const n=+dr.value;$('do').innerHTML=Math.round(67000/n).toLocaleString('tr-TR')+'<small>TL</small>';$('dn').textContent=n;dr.style.setProperty('--v',(n-8)/112*100+'%')};dr.oninput=dc;dc();
+const sb=$('sb'),sc=()=>{if(sb.offsetParent===null)return;const r=sb.getBoundingClientRect(),y=(innerHeight*.35-r.top)/(r.height-innerHeight*.85);sb.style.setProperty('--p',Math.min(1,Math.max(0,y)).toFixed(4))};
+addEventListener('scroll',()=>requestAnimationFrame(sc),{passive:true});sc();
+
+$('fg').onclick=e=>{const v=k=>$('f-'+k).value.trim();
+if(!v('ad')||!v('tel')){e.preventDefault();$('fm').textContent='Adınızı ve telefonunuzu yazın, sonra tekrar deneyin.';$(v('ad')?'f-tel':'f-ad').focus();return}
+const t=['Merhaba, teklif almak istiyorum.','Ad: '+v('ad'),'Telefon: '+v('tel'),v('ilce')&&'İlçe: '+v('ilce'),v('daire')&&'Daire sayısı: '+v('daire'),'Konu: '+v('konu'),v('not')].filter(Boolean).join('\n');
+$('fg').href='https://wa.me/905401070734?text='+encodeURIComponent(t);$('fm').textContent="WhatsApp açılıyor. Mesajı oradan gönderin."};
+$('tf').onsubmit=e=>{e.preventDefault();$('fg').click()};
+
+const nav=$('nav'),mb=$('mb');
+const kapat=()=>{nav.classList.remove('on');mb.setAttribute('aria-expanded',false)};
+mb.onclick=()=>mb.setAttribute('aria-expanded',nav.classList.toggle('on'));
+const git=()=>{const P=[...document.querySelectorAll('main')],p=P.find(m=>m.id===location.hash.slice(1))||P[0];P.forEach(m=>m.hidden=m!==p);
+nav.querySelectorAll('a').forEach(a=>{const h=a.hash.slice(1);p.id===h||(h==='rehber'&&p.id.startsWith('rehber'))?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});kapat();scrollTo(0,0)};
+addEventListener('hashchange',git);git();
+}
+</script>
+</body>
+</html>

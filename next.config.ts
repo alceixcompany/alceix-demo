@@ -1,6 +1,10 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
+  // Özel tasarlanan statik demolar: public/<slug>/index.html
+  async rewrites() {
+    return { beforeFiles: [{ source: '/hizmet-yonetim', destination: '/hizmet-yonetim/index.html' }], afterFiles: [], fallback: [] };
+  },
   async headers() {
     return [{
       source: '/(.*)',
